@@ -70,9 +70,8 @@ interface FileUpload {
 }
 
 const models: Model[] = [
-  { id: "claude-3-haiku-20240307", name: "Claude 3 Haiku" },
-  { id: "claude-haiku-4-5-20251001", name: "Claude 4.5 Haiku" },
   { id: "claude-3-5-sonnet-20240620", name: "Claude 3.5 Sonnet" },
+  { id: "google/gemma-4-31b-it:free", name: "Gemma 4 (Sovereign)" },
 ];
 
 // Updated APIResponse interface

@@ -67,12 +67,7 @@ CLAUDE_4_WITH_ZOOMABLE_TOOL = ModelConfig(
     has_thinking=True,
 )
 
-HAIKU_4_5 = ModelConfig(
-    tool_version="computer_use_20250124",
-    max_output_tokens=1024 * 8,
-    default_output_tokens=1024 * 4,
-    has_thinking=False,
-)
+
 
 MODEL_TO_MODEL_CONF: dict[str, ModelConfig] = {
     "claude-opus-4-1-20250805": CLAUDE_4,
@@ -81,9 +76,7 @@ MODEL_TO_MODEL_CONF: dict[str, ModelConfig] = {
     "claude-sonnet-4-5-20250929": CLAUDE_4_5,
     "anthropic.claude-sonnet-4-5-20250929-v1:0": CLAUDE_4_5,
     "claude-sonnet-4-5@20250929": CLAUDE_4_5,
-    "claude-haiku-4-5-20251001": HAIKU_4_5,
-    "anthropic.claude-haiku-4-5-20251001-v1:0": HAIKU_4_5,  # Bedrock
-    "claude-haiku-4-5@20251001": HAIKU_4_5,  # Vertex
+
     "claude-opus-4-5-20251101": CLAUDE_4_WITH_ZOOMABLE_TOOL,
 }
 

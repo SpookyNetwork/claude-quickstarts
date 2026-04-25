@@ -1,6 +1,7 @@
 """Connection handling for MCP servers."""
 
 from abc import ABC, abstractmethod
+import asyncio
 from contextlib import AsyncExitStack
 from typing import Any
 
@@ -118,31 +119,35 @@ async def setup_mcp_connections(
     mcp_servers: list[dict[str, Any]] | None,
     stack: AsyncExitStack,
 ) -> list[MCPTool]:
-    """Set up MCP server connections and create tool interfaces."""
+    """Set up MCP server connections and create tool interfaces in parallel."""
     if not mcp_servers:
         return []
 
-    mcp_tools = []
-
-    for config in mcp_servers:
+    async def connect_server(config: dict[str, Any]) -> list[MCPTool]:
         try:
             connection = create_mcp_connection(config)
             await stack.enter_async_context(connection)
             tool_definitions = await connection.list_tools()
 
-            for tool_info in tool_definitions:
-                mcp_tools.append(
-                    MCPTool(
-                        name=tool_info.name,
-                        description=tool_info.description
-                        or f"MCP tool: {tool_info.name}",
-                        input_schema=tool_info.inputSchema,
-                        connection=connection,
-                    )
+            return [
+                MCPTool(
+                    name=tool_info.name,
+                    description=tool_info.description
+                    or f"MCP tool: {tool_info.name}",
+                    input_schema=tool_info.inputSchema,
+                    connection=connection,
                 )
-
+                for tool_info in tool_definitions
+            ]
         except Exception as e:
             print(f"Error setting up MCP server {config}: {e}")
+            return []
+
+    # Initialize all servers concurrently
+    results = await asyncio.gather(*[connect_server(config) for config in mcp_servers])
+
+    # Flatten the list of lists of tools
+    mcp_tools = [tool for sublist in results for tool in sublist]
 
     print(
         f"Loaded {len(mcp_tools)} MCP tools from {len(mcp_servers)} servers."

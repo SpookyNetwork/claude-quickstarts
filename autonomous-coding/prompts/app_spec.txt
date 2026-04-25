@@ -102,7 +102,7 @@
     <model_selection>
       - Model selector dropdown with the following models:
         - Claude Sonnet 4.5 (claude-sonnet-4-5-20250929) - default
-        - Claude Haiku 4.5 (claude-haiku-4-5-20251001)
+        - Gemma 4 (google/gemma-4-31b-it:free)
         - Claude Opus 4.1 (claude-opus-4-1-20250805)
       - Model capabilities display
       - Context window indicator
